@@ -1,0 +1,7 @@
+# Python 3.11
+inspect-ai==0.3.298
+inspect-evals==0.30.0
+anthropic==2.25.0
+openai==3.76.1
+python-dotenv==1.2.5
+matplotlib==3.11.2
