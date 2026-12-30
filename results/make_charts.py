@@ -69,22 +69,19 @@ def gpqa():
 
 def humaneval():
     table = load("humaneval")
-    models = ["haiku", "fm_local", "llama"]
+    models = ["haiku", "pcc", "fm_local", "llama"]
     questions = common_questions(table, models)
-    # PCC ran out of quota, so it is scored on the problems it did answer
-    pcc_questions = common_questions(table, ["pcc"])
+    scores = [score(table, m, questions) for m in models]
+    intervals = [wilson(p, len(questions)) for p in scores]
+    errors = [[100 * (p - low) for p, (low, _) in zip(scores, intervals)],
+              [100 * (high - p) for p, (_, high) in zip(scores, intervals)]]
 
     fig, ax = plt.subplots(figsize=(8, 4))
-    scored = [("haiku", questions), ("pcc", pcc_questions), ("fm_local", questions), ("llama", questions)]
-    for model, asked in scored:
-        partial = model == "pcc"
-        name = NAMES[model] + (f"\n({len(asked)} problems only)" if partial else "")
-        p = score(table, model, asked)
-        low, high = wilson(p, len(asked))
-        ax.barh(name, 100 * p, xerr=[[100 * (p - low)], [100 * (high - p)]], capsize=4,
-                color="#4c72b0", alpha=0.5 if partial else 1, hatch="//" if partial else None)
-        ax.text(100 * high + 2, name, f"{100 * p:.0f}%", va="center")
-    finish(fig, ax, f"HumanEval: first {len(questions)} problems, with 95% intervals", "humaneval.png")
+    ax.barh([NAMES[m] for m in models], [100 * p for p in scores], xerr=errors, capsize=4,
+            color="#4c72b0")
+    for y, (p, (_, high)) in enumerate(zip(scores, intervals)):
+        ax.text(100 * high + 2, y, f"{100 * p:.0f}%", va="center")
+    finish(fig, ax, f"HumanEval: {len(questions)} problems, with 95% intervals", "humaneval.png")
 
 
 if __name__ == "__main__":

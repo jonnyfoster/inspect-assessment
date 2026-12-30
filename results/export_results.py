@@ -29,7 +29,7 @@ LOGS = {
     },
     "humaneval": {
         "haiku": ["2026-12-29T16-04-30*haiku*"],
-        "pcc": ["2026-12-29T16-08-21*pcc*"],
+        "pcc": ["2026-12-30T09-19-07*pcc*"],
         "siri": ["2026-12-29T16-29-00*siri*"],
         "fm_local": ["2026-12-29T16-29-00*fm-system*"],
         "llama": ["2026-12-29T16-37-55*llama*"],
@@ -88,7 +88,6 @@ def summarise(rows):
     for task, models, limit in [
         ("gpqa_diamond", four + ["siri"], 100),
         ("humaneval", four, 100),
-        ("humaneval", ["haiku", "fm_local", "llama"], 100),
     ]:
         table = {(r["model"], r["question_no"]): r for r in rows if r["eval"] == task}
         answered = [

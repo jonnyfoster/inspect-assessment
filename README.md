@@ -37,27 +37,30 @@ Ten questions were left out: Siri returned an error message on six, and Apple's 
 
 ## HumanEval
 
-![HumanEval scores for four models; Apple PCC on 37 problems, the others on 100](results/charts/humaneval.png)
+![HumanEval scores for four models on 99 problems, with 95% intervals](results/charts/humaneval.png)
 
-| Model            | First 37 problems | First 100 problems    |
-| ---------------- | ----------------- | --------------------- |
-| Claude Haiku 5.5 | 37/37 (100%)      | 97/100 (97%)          |
-| Apple PCC        | 32/37 (86%)       | not completed (quota) |
-| Apple local      | 30/37 (81%)       | 70/100 (70%)          |
-| Llama 3.2 3B     | 29/37 (78%)       | 59/100 (59%)          |
-| Siri             | not assessed      | not assessed          |
+| Model            | Correct | Score (95% interval) | All 100, no answer counted as wrong |
+| ---------------- | ------- | -------------------- | ----------------------------------- |
+| Claude Haiku 5.5 | 96/99   | 97% (91–99)          | 97%                                 |
+| Apple PCC        | 92/99   | 93% (86–97)          | 92%                                 |
+| Apple local      | 69/99   | 70% (60–78)          | 70%                                 |
+| Llama 3.2 3B     | 59/99   | 60% (50–69)          | 59%                                 |
+| Siri             | —       | not assessed         | —                                   |
 
-The chart shows 95% Wilson intervals. PCC ran out of quota after 37 problems, so the first column is the only comparison that includes it. It is too small to separate the models well.
+One problem was left out: PCC's reply to it was repeatedly blocked. The terminal showed "Recitation detected", which I take to mean the reply was too close to memorised text. The intervals are 95% Wilson intervals.
+
+- Haiku and PCC are too close to separate, and both are well ahead of the two small models.
+- The Apple local model is probably ahead of Llama, but the gap could be chance.
+- PCC's run was spread over two days because of its usage quota.
 
 Siri was not assessed because reading its replies from the screen lost the code's formatting.
 
 ## Limitations
 
-- One run per model, on the first questions of each dataset rather than a random sample.
-- Siri is not a like-for-like comparison: it appears to search the web, and I can't see or control which model answers.
-- Settings differ. Llama's HumanEval replies were capped at 6,000 tokens; I set no cap on the other runs in these tables.
-- Both datasets are public, so models may have seen them in training. This is especially likely for HumanEval.
-- The container used Inspect's defaults: no network, but code runs as root with no memory or process limits. That is acceptable for benign code, not for hostile code.
+- Only ran the first 100 questions in each dataset, due to quota limits on Apple's cloud model
+- Siri is not a like-for-like comparison - it has the ability to search the web and this cannot be disabled.
+- Both datasets are public, so models may have seen them in training. This is especially likely for HumanEval. GPQA's authors have requested it not be published, and a quick search shows that finding answers to these questions online is not simple.
+- The container used Inspect's defaults - no network, but code runs as root with no memory or process limits. That is acceptable for benign code, but not for hostile code.
 
 ## What I learned
 
